@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.env
+.env.*
+.DS_Store
+/outputs/
+/data/
+/visualisation/figures/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz

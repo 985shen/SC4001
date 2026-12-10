@@ -1,0 +1,20 @@
+{
+  "models": ["audio", "text", "fusion"],
+  "tuning_seed": 42,
+  "reporting_seeds": [42, 123, 2026],
+  "training": {
+    "hidden_dim": 128,
+    "standardize": true,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "max_epochs": 50,
+    "patience": 7,
+    "threads": 2,
+    "device": "cpu"
+  },
+  "grid": {
+    "learning_rate": [0.001, 0.0003],
+    "dropout": [0.3, 0.5],
+    "class_weighted": [false, true]
+  }
+}

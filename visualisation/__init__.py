@@ -1,0 +1,1 @@
+"""Reproducible color report figures."""

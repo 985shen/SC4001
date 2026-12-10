@@ -1,0 +1,25 @@
+#### training and inference
+torch==2.15.0
+numpy==2.3.5
+scikit-learn==1.8.0
+
+#### feature extraction
+torchaudio
+transformers
+datasets==5.1.0
+huggingface_hub
+
+#### audio loading and preprocessing
+soundfile
+librosa
+torchcodec
+
+#### data handling and utilities
+pandas
+PyYAML
+tqdm
+
+#### testing and notebooks and visualisation
+pytest
+jupyterlab
+matplotlib
