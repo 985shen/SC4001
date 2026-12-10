@@ -1,6 +1,12 @@
-# SC4001 audio and text emotion recognition
+# SC4001 - Neural Networks and Deep Learning
 
-How much can a classifier learn about emotion from the sound of an utterance, the words spoken, or both together? This project compares three classifiers on IEMOCAP. Each predicts one of five labels for the same utterance: **angry, sad, neutral, happy, or excited**. You can try the training and evaluation code with synthetic data, then run the full comparison with authorized data.
+## Members
+- Ong Jee Shen
+- Ma Shiqi
+- Natalia Ho Sze Min
+
+# Neural Networks for Emotion Recognition from Speech and Text
+This project investigates whether a neural network can recognise emotion more accurately when it uses both a speaker’s voice and their words. It compares three models on IEMOCAP: one uses speech audio, one uses transcripts, and one combines both.
 
 ## Model architecture
 
@@ -21,9 +27,9 @@ flowchart TD
     C --> FC["Fusion classifier"]
 ```
 
-Each classifier makes its own five-way prediction. In the fusion model, a learned linear layer and ReLU project each input before concatenation. The combined vector passes through a hidden layer, dropout, and a five-class output layer. The diagram shows the default projection width of 128, configurable through `hidden_dim`. By default, each model standardizes its inputs using statistics from the training split.
+Each classifier makes its own five-way prediction. In the fusion model, a learned linear layer and ReLU project each input before concatenation. The combined vector passes through a hidden layer, dropout, and a five-class output layer. The diagram shows the default projection width of 128, configurable through `hidden_dim`. By default, each model standardises its inputs using statistics from the training split.
 
-## How the comparison works
+## Evaluation
 
 | IEMOCAP sessions | Role |
 | --- | --- |
@@ -35,7 +41,7 @@ Macro-F1 gives each emotion equal weight by averaging the five class-specific F1
 
 ## Quick start with synthetic data
 
-From the repository root, create a Python 3.12 environment and run the test suite. The tests generate temporary embeddings, train models, reload checkpoints, and evaluate predictions. They run offline after installation.
+From the repository root, create a Python 3.12 environment and run the test suite. The tests generate temporary embeddings, train models, reload checkpoints, and evaluate predictions. 
 
 ```sh
 python -m venv .venv
@@ -44,13 +50,13 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-On Windows PowerShell, use `.venv\Scripts\Activate.ps1` for the activation step.
+Windows PowerShell, use `.venv\Scripts\Activate.ps1` for the activation step.
 
-## Run with authorized IEMOCAP data
+## Run with authorised IEMOCAP data
 
 Obtain access through USC and keep the dataset and generated artifacts local. [IEMOCAP release terms](https://sail.usc.edu/iemocap/iemocap_release.htm)
 
-1. **Create or supply embeddings.** The extractor streams the configured Hugging Face dataset and downloads both pretrained encoders. It needs network access, authorized dataset access, and FFmpeg libraries compatible with TorchCodec. Start with an empty output directory.
+1. **Create or supply embeddings.** The extractor streams the configured Hugging Face dataset and downloads both pretrained encoders. It needs network access, authorised dataset access, and FFmpeg libraries compatible with TorchCodec. Start with an empty output directory.
 
    ```sh
    python -m src.features.extract_features --output-dir outputs/embeddings
@@ -78,9 +84,9 @@ Obtain access through USC and keep the dataset and generated artifacts local. [I
    python -m visualisation.generate_all --test-predictions outputs/evaluation/predictions
    ```
 
-## Code map
+## Code
 
-| Directory | What to look for |
+| Directory | Purpose |
 | --- | --- |
 | [src/features/](src/features/) | Frozen encoders, pooling, and feature extraction |
 | [src/models/](src/models/) | Single-input classifiers and the fusion projections |
